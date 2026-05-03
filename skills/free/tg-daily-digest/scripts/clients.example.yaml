@@ -1,0 +1,26 @@
+session: indieforge_digest
+
+clients:
+  - name: Denis Milko
+    chat_id_or_username: DevinITLab
+    project: 1Legion
+
+  - name: Олександр Коренева
+    chat_id_or_username: -1001234567890
+    project: LoRa-mesh
+
+  - name: Ace Bedford
+    chat_id_or_username: ace_bedford_handle
+    project: Real Estate Platform
+
+  - name: Pavel Kordon
+    chat_id_or_username: pavel_kordon
+    project: Інфотрейд
+
+  - name: Maxim Ronshin
+    chat_id_or_username: maxim_7stamp
+    project: 7stamp Sales AI
+
+  - name: Anna Mochailova
+    chat_id_or_username: anna_escapehour
+    project: EscapeHour Backup

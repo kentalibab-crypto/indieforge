@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IndieForge — The Workshop. Skills, forged.</title>
+<meta name="description" content="Premium Claude Code skills, forged in real client work. 12 production-tested skills. Free pack on GitHub. Pro pack $79 lifetime.">
+
+<meta property="og:title" content="IndieForge — The Workshop">
+<meta property="og:description" content="Skills, forged. 12 production-tested Claude Code skills built by a freelancer running 6 paying clients.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-deep: #0c0a08;
+  --bg: #14110d;
+  --bg-warm: #1a1611;
+  --metal-cold: #2a2520;
+  --metal: #3a322a;
+  --metal-bright: #5a4a3a;
+  --hot-1: #ff3d00;
+  --hot-2: #ff6b35;
+  --hot-3: #ffaa3a;
+  --hot-4: #ffd166;
+  --spark: #fff5d0;
+  --rust: #b04a1a;
+  --bronze: #cd9962;
+  --steel: #d8d4cc;
+  --cream: #f0e8da;
+  --chalk: #e0d8c8;
+  --blueprint: #4a90c2;
+  --text: var(--cream);
+  --text-dim: rgba(240, 232, 218, 0.55);
+  --border: rgba(184, 152, 110, 0.18);
+  --border-hot: rgba(255, 107, 53, 0.4);
+
+  --display: 'Bebas Neue', Impact, sans-serif;
+  --serif: 'Playfair Display', Georgia, serif;
+  --mono: 'IBM Plex Mono', 'SF Mono', Menlo, monospace;
+  --hand: 'Special Elite', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  font-family: var(--mono);
+  background: var(--bg-deep);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+  overflow-x: hidden;
+  cursor: none;
+}
+::selection { background: var(--hot-2); color: var(--bg-deep); }
+
+/* Workshop atmosphere */
+.workshop-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse at 50% 40%, var(--bg-warm) 0%, var(--bg) 35%, var(--bg-deep) 80%);
+}
+.blueprint-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image:
+    linear-gradient(rgba(184, 152, 110, 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 152, 110, 0.4) 1px, transparent 1px),
+    linear-gradient(rgba(184, 152, 110, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 152, 110, 0.2) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  mask-image: radial-gradient(ellipse at center, #fff 30%, transparent 80%);
+}
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#sparks {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Custom cursor */
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  transition: transform 0.1s ease;
+}
+.cursor-dot {
+  width: 4px; height: 4px;
+  background: var(--hot-3);
+  box-shadow: 0 0 8px var(--hot-2);
+  transform: translate(-50%, -50%);
+}
+.cursor-ring {
+  width: 28px; height: 28px;
+  border: 1px solid rgba(255, 170, 58, 0.5);
+  transform: translate(-50%, -50%);
+  transition: all 0.18s ease;
+}
+.cursor-ring.hot {
+  width: 56px; height: 56px;
+  border-color: var(--hot-1);
+  background: rgba(255, 61, 0, 0.06);
+}
+@media (hover: none) {
+  body { cursor: auto; }
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 28px;
+  position: relative;
+}
+
+/* Top rail (workshop nameplate) */
+.rail {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 80;
+  background: linear-gradient(180deg, var(--bg-deep) 0%, rgba(12, 10, 8, 0.85) 100%);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+.rail .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.brand .anvil-mark {
+  width: 28px; height: 28px;
+  position: relative;
+}
+.brand .anvil-mark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--hot-2);
+  clip-path: polygon(20% 80%, 80% 80%, 90% 90%, 10% 90%, 10% 80%, 30% 80%, 35% 50%, 25% 50%, 30% 30%, 70% 30%, 75% 50%, 65% 50%, 70% 80%);
+  filter: drop-shadow(0 0 6px var(--hot-1));
+}
+.brand-text {
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+}
+.brand-text .accent { color: var(--hot-3); }
+.rail-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+.rail-meta .item { display: flex; gap: 8px; align-items: center; }
+.rail-meta .ember {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--hot-1);
+  box-shadow: 0 0 10px var(--hot-1);
+  animation: ember 1.6s ease-in-out infinite;
+}
+@keyframes ember {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; box-shadow: 0 0 14px var(--hot-2); }
+}
+.rail-cta {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--bg-deep);
+  background: var(--hot-2);
+  padding: 10px 18px;
+  border-radius: 2px;
+  font-weight: 600;
+  position: relative;
+  transition: all 0.2s ease;
+}
+.rail-cta:hover {
+  background: var(--hot-3);
+  box-shadow: 0 0 24px var(--hot-2);
+  transform: translateY(-1px);
+}
+
+/* Hero — The Forge */
+.forge {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 140px 0 60px;
+  overflow: hidden;
+}
+.forge::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -40%);
+  width: 1200px; height: 1200px;
+  background: radial-gradient(circle, var(--hot-2) 0%, transparent 35%);
+  opacity: 0.18;
+  filter: blur(60px);
+  z-index: 0;
+  animation: forge-pulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes forge-pulse {
+  0%, 100% { opacity: 0.18; transform: translate(-50%, -40%) scale(1); }
+  50% { opacity: 0.32; transform: translate(-50%, -40%) scale(1.05); }
+}
+.forge .container { z-index: 2; }
+
+.sheet-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.sheet-label::before {
+  content: '';
+  width: 48px; height: 1px;
+  background: var(--bronze);
+}
+.sheet-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--bronze), transparent);
+}
+
+.forge h1 {
+  font-family: var(--display);
+  font-size: clamp(80px, 14vw, 220px);
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  position: relative;
+  color: var(--cream);
+}
+.forge h1 .word {
+  display: inline-block;
+  background: linear-gradient(180deg,
+    var(--cream) 0%,
+    var(--cream) 40%,
+    var(--hot-3) 70%,
+    var(--hot-1) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 30px rgba(255, 107, 53, 0.5));
+  position: relative;
+}
+.forge h1 .italic {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.78em;
+  display: inline-block;
+  background: linear-gradient(180deg, var(--hot-3), var(--rust));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px var(--hot-1));
+  margin-left: 0.1em;
+}
+.forge h1 .strike {
+  position: relative;
+  display: inline-block;
+}
+.forge h1 .strike::before {
+  content: '';
+  position: absolute;
+  top: -8%; left: -4%;
+  width: 108%; height: 116%;
+  background: radial-gradient(ellipse, rgba(255, 107, 53, 0.35) 0%, transparent 60%);
+  filter: blur(12px);
+  z-index: -1;
+  animation: heat-shimmer 3s ease-in-out infinite;
+}
+@keyframes heat-shimmer {
+  0%, 100% { opacity: 0.6; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.05); }
+}
+
+.forge .sub {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-style: italic;
+  color: var(--bronze);
+  max-width: 720px;
+  margin: 24px 0 16px;
+  line-height: 1.4;
+}
+.forge .lede {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--text-dim);
+  max-width: 620px;
+  margin-bottom: 48px;
+  line-height: 1.7;
+}
+.forge .lede em {
+  color: var(--hot-3);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.forge-ctas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 80px;
+}
+
+.btn-strike {
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 18px 36px;
+  border: none;
+  cursor: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  background: linear-gradient(180deg, var(--hot-2) 0%, var(--rust) 100%);
+  color: var(--cream);
+  border-radius: 2px;
+  box-shadow:
+    0 4px 0 var(--bg-deep),
+    0 0 30px rgba(255, 61, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.15s ease;
+  overflow: hidden;
+}
+.btn-strike::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transition: left 0.6s ease;
+}
+.btn-strike:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 var(--bg-deep),
+    0 0 50px var(--hot-1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.btn-strike:hover::before { left: 100%; }
+.btn-strike:active { transform: translateY(2px); box-shadow: 0 0 0 var(--bg-deep), 0 0 20px var(--hot-1); }
+.btn-strike .arrow { transition: transform 0.2s ease; }
+.btn-strike:hover .arrow { transform: translateX(4px); }
+
+.btn-ghost {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 18px 28px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--hot-3);
+  color: var(--hot-3);
+  background: rgba(255, 107, 53, 0.04);
+}
+
+/* Stamps row in hero */
+.stamps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 32px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border);
+}
+.stamp {
+  font-family: var(--mono);
+  position: relative;
+}
+.stamp .num {
+  font-family: var(--display);
+  font-size: 56px;
+  line-height: 1;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+}
+.stamp .num .em { color: var(--hot-3); }
+.stamp .label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 10px;
+  max-width: 200px;
+  line-height: 1.4;
+}
+.stamp::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 16px;
+  width: 8px; height: 8px;
+  background: var(--hot-2);
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.6;
+}
+
+/* Section base */
+section {
+  padding: 140px 0;
+  position: relative;
+}
+.sect-head {
+  margin-bottom: 80px;
+  position: relative;
+}
+.sheet-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--bronze);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+section h2 {
+  font-family: var(--display);
+  font-size: clamp(48px, 8vw, 110px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: var(--cream);
+  max-width: 980px;
+  margin-bottom: 24px;
+}
+section h2 .em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  background: linear-gradient(180deg, var(--hot-3), var(--rust));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+section .lede {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--text-dim);
+  line-height: 1.7;
+  max-width: 720px;
+}
+
+/* Problem schematic — like blueprint annotations */
+.problem-schematic {
+  margin-top: 80px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid var(--border);
+  position: relative;
+}
+@media (max-width: 720px) { .problem-schematic { grid-template-columns: 1fr; } }
+.problem-schematic::before, .problem-schematic::after {
+  content: '';
+  position: absolute;
+  width: 12px; height: 12px;
+  border: 1px solid var(--bronze);
+  background: var(--bg-deep);
+}
+.problem-schematic::before { top: -6px; left: -6px; }
+.problem-schematic::after { bottom: -6px; right: -6px; }
+.problem-cell {
+  padding: 36px 32px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.problem-cell:nth-child(2n) { border-right: none; }
+.problem-cell:nth-last-child(-n+2) { border-bottom: none; }
+@media (max-width: 720px) {
+  .problem-cell { border-right: none !important; border-bottom: 1px solid var(--border) !important; }
+  .problem-cell:last-child { border-bottom: none !important; }
+}
+.problem-cell .callout {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.problem-cell .callout::before {
+  content: '⚠';
+  font-size: 14px;
+}
+.problem-cell h3 {
+  font-family: var(--display);
+  font-size: 32px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin-bottom: 12px;
+  line-height: 1;
+}
+.problem-cell p {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+.problem-cell .num-tag {
+  position: absolute;
+  top: 16px; right: 20px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--bronze);
+  opacity: 0.6;
+}
+
+/* Skills as iron stamps */
+.skills-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.skills-tags { display: flex; gap: 12px; flex-wrap: wrap; }
+.tag-chip {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tag-chip .dot { width: 6px; height: 6px; border-radius: 50%; }
+.tag-chip.free { color: #6ade8d; }
+.tag-chip.free .dot { background: #6ade8d; box-shadow: 0 0 8px #6ade8d; }
+.tag-chip.paid { color: var(--hot-3); border-color: var(--hot-3); }
+.tag-chip.paid .dot { background: var(--hot-2); box-shadow: 0 0 10px var(--hot-2); }
+
+.stamps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+.iron-stamp {
+  position: relative;
+  background: linear-gradient(180deg, var(--metal-bright) 0%, var(--metal) 100%);
+  border: 1px solid var(--metal);
+  padding: 32px 28px 28px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+.iron-stamp::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--bronze), transparent);
+}
+.iron-stamp::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 170, 58, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.iron-stamp:hover {
+  transform: translateY(-3px);
+  border-color: var(--hot-2);
+  box-shadow: 0 12px 40px rgba(255, 61, 0, 0.15);
+}
+.iron-stamp:hover::after { opacity: 1; }
+.iron-stamp .serial {
+  position: absolute;
+  top: 14px; right: 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--bronze);
+  opacity: 0.7;
+}
+.iron-stamp .pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  padding: 3px 8px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+}
+.pill-free { color: #8df0a3; border-color: rgba(141, 240, 163, 0.3); }
+.pill-paid { color: var(--hot-3); border-color: rgba(255, 170, 58, 0.4); }
+.iron-stamp h3 {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--hot-3);
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+.iron-stamp p {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.65;
+}
+.iron-stamp .stamped {
+  position: absolute;
+  bottom: 14px; right: 18px;
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--rust);
+  opacity: 0.55;
+  text-transform: uppercase;
+  border: 1px solid var(--rust);
+  padding: 2px 6px;
+  transform: rotate(-6deg);
+}
+
+/* Quote section */
+.workbench-quote {
+  padding: 140px 0;
+  position: relative;
+  overflow: hidden;
+}
+.workbench-quote::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, var(--hot-2) 0%, transparent 50%);
+  opacity: 0.1;
+  filter: blur(80px);
+  z-index: -1;
+}
+.workbench-quote .container { text-align: center; }
+.quote-mark {
+  font-family: var(--serif);
+  font-size: 180px;
+  line-height: 0.5;
+  color: var(--hot-2);
+  opacity: 0.4;
+  display: block;
+  margin-bottom: 32px;
+  font-weight: 700;
+}
+.workbench-quote p {
+  font-family: var(--serif);
+  font-size: clamp(28px, 4vw, 52px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--cream);
+  max-width: 980px;
+  margin: 0 auto;
+  letter-spacing: -0.01em;
+}
+.workbench-quote p strong {
+  font-style: normal;
+  font-weight: 700;
+  background: linear-gradient(180deg, var(--hot-3), var(--rust));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.workbench-quote .author {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  margin-top: 40px;
+}
+.workbench-quote .author::before {
+  content: '— ';
+  color: var(--hot-3);
+}
+
+/* Pricing — like price tags on hooks */
+.price-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: 880px;
+  margin: 0 auto;
+  align-items: start;
+}
+@media (max-width: 720px) { .price-board { grid-template-columns: 1fr; } }
+.price-tag {
+  position: relative;
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+  padding: 48px 36px 36px;
+  transform-origin: top center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.price-tag::before {
+  content: '';
+  position: absolute;
+  top: -28px; left: 50%;
+  transform: translateX(-50%);
+  width: 14px; height: 28px;
+  background: var(--metal);
+  border-radius: 50% 50% 4px 4px / 70% 70% 30% 30%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+.price-tag::after {
+  content: '';
+  position: absolute;
+  top: -2px; left: 50%;
+  transform: translateX(-50%);
+  width: 1px; height: 28px;
+  background: var(--bronze);
+  z-index: -1;
+}
+.price-tag.featured {
+  background: linear-gradient(180deg, rgba(255, 107, 53, 0.06), var(--bg-warm) 60%);
+  border-color: var(--hot-2);
+  box-shadow: 0 0 60px rgba(255, 61, 0, 0.15);
+}
+.price-tag.featured::before { background: var(--hot-2); }
+.price-tag .stamp-corner {
+  position: absolute;
+  top: 14px; left: 14px;
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--rust);
+  border: 1.5px solid var(--rust);
+  padding: 3px 8px;
+  transform: rotate(-4deg);
+  text-transform: uppercase;
+}
+.price-tag h3 {
+  font-family: var(--display);
+  font-size: 32px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.price-tag .desc {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 28px;
+  letter-spacing: 0.02em;
+}
+.price-tag .price {
+  font-family: var(--display);
+  font-size: 80px;
+  line-height: 0.9;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+.price-tag .price .em { color: var(--hot-3); }
+.price-tag .meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  margin-bottom: 28px;
+}
+.price-tag ul {
+  list-style: none;
+  margin-bottom: 32px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--border);
+}
+.price-tag li {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-dim);
+  padding: 8px 0;
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  line-height: 1.6;
+}
+.price-tag li::before {
+  content: '+';
+  color: var(--hot-3);
+  font-weight: 700;
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 16px;
+}
+.price-tag .btn-strike { width: 100%; justify-content: center; }
+.price-tag .btn-ghost { width: 100%; justify-content: center; }
+
+.price-footnote {
+  text-align: center;
+  margin-top: 56px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.price-footnote strong { color: var(--hot-3); font-weight: 600; }
+
+/* FAQ — chalkboard */
+.chalkboard {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 100%),
+    var(--bg-warm);
+  border: 1px solid var(--border);
+  padding: 48px 40px;
+  margin-top: 48px;
+}
+.faq-row {
+  border-bottom: 1px dashed var(--border);
+  padding: 24px 0;
+  cursor: none;
+}
+.faq-row:first-child { padding-top: 0; }
+.faq-row:last-child { border-bottom: none; padding-bottom: 0; }
+.faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 20px;
+  font-family: var(--display);
+  font-size: clamp(20px, 2.5vw, 28px);
+  letter-spacing: 0.02em;
+  color: var(--cream);
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+.faq-row:hover .faq-q { color: var(--hot-3); }
+.faq-q .toggle {
+  font-family: var(--mono);
+  font-size: 24px;
+  color: var(--hot-2);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.faq-row.open .faq-q .toggle { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, margin-top 0.4s ease;
+}
+.faq-row.open .faq-a { max-height: 600px; margin-top: 16px; }
+.faq-a p {
+  font-family: var(--hand);
+  font-size: 16px;
+  color: var(--chalk);
+  line-height: 1.8;
+  max-width: 760px;
+}
+
+/* Final forge call */
+.final-forge {
+  position: relative;
+  text-align: center;
+  padding: 180px 0;
+  overflow: hidden;
+}
+.final-forge::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1000px; height: 1000px;
+  background: radial-gradient(circle, var(--hot-1) 0%, transparent 50%);
+  opacity: 0.15;
+  filter: blur(80px);
+  z-index: 0;
+  animation: forge-pulse 5s ease-in-out infinite;
+}
+.final-forge .container { position: relative; z-index: 2; }
+.final-forge h2 {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 28px;
+}
+.final-forge .lede {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 56px;
+  text-align: center;
+}
+.final-forge .ctas {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Footer — workshop nameplate */
+footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-deep);
+  padding: 64px 0 40px;
+}
+footer .container {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 48px;
+}
+@media (max-width: 720px) { footer .container { grid-template-columns: 1fr 1fr; } }
+footer .brand-area {
+  grid-column: 1 / -1;
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+footer .brand-area .brand { margin-bottom: 12px; }
+footer .brand-area .brand-text { font-size: 32px; }
+footer .brand-area p {
+  font-family: var(--mono);
+  color: var(--text-dim);
+  font-size: 13px;
+  max-width: 480px;
+  line-height: 1.7;
+}
+footer .col h4 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--bronze);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+footer .col a {
+  font-family: var(--mono);
+  display: block;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 13px;
+  margin-bottom: 10px;
+  transition: color 0.2s ease;
+}
+footer .col a:hover { color: var(--hot-3); }
+.legal {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 48px;
+  letter-spacing: 0.05em;
+}
+.legal a { color: var(--bronze); text-decoration: none; }
+
+/* Reveals */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+.r-d1 { transition-delay: 0.08s; }
+.r-d2 { transition-delay: 0.16s; }
+.r-d3 { transition-delay: 0.24s; }
+
+/* Scroll bar */
+.scroll-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  z-index: 200;
+  background: rgba(255, 255, 255, 0.04);
+}
+.scroll-bar .fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--hot-1), var(--hot-3), var(--hot-4));
+  width: 0%;
+  transition: width 0.08s linear;
+  box-shadow: 0 0 12px var(--hot-2);
+}
+
+@media (max-width: 720px) {
+  .rail-meta .item { display: none; }
+  .rail-meta .item.keep { display: flex; }
+  section { padding: 80px 0; }
+  .forge { padding: 100px 0 40px; }
+  .stamps { gap: 24px; padding-top: 32px; }
+}
+</style>
+</head>
+<body>
+
+<div class="workshop-bg"></div>
+<div class="blueprint-grid"></div>
+<div class="grain"></div>
+<canvas id="sparks"></canvas>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<div class="scroll-bar"><div class="fill"></div></div>
+
+<div class="rail">
+  <div class="container">
+    <a href="#" class="brand">
+      <span class="anvil-mark"></span>
+      <span class="brand-text">Indie<span class="accent">Forge</span></span>
+    </a>
+    <div class="rail-meta">
+      <div class="item keep"><span class="ember"></span> FORGE LIVE</div>
+      <div class="item">EST. 2026</div>
+      <div class="item">VOL. 01 / 12 SKILLS</div>
+    </div>
+    <a href="#price" class="rail-cta">Get the pack</a>
+  </div>
+</div>
+
+<header class="forge">
+  <div class="container">
+    <div class="sheet-label reveal">SHEET 00 / THE FORGE</div>
+    <h1>
+      <span class="word strike reveal">Skills,</span><br>
+      <span class="italic reveal r-d1">forged.</span>
+    </h1>
+    <p class="sub reveal r-d2">Premium Claude Code skills, hammered into shape on real client work.</p>
+    <p class="lede reveal r-d3">
+      Built by a freelancer running <em>6 paying clients</em> via Telegram. Production-tested across WordPress, ESP32 firmware, full-stack Real Estate, AI sales, call center analytics, and Windows backup. Not generic dev tools. Not enterprise team toys. <em>Yours, for $79.</em>
+    </p>
+    <div class="forge-ctas reveal r-d3">
+      <a href="#price" class="btn-strike">
+        Take the pack — $79
+        <span class="arrow">→</span>
+      </a>
+      <a href="#stamps" class="btn-ghost">
+        Inspect the work
+      </a>
+    </div>
+    <div class="stamps">
+      <div class="stamp reveal">
+        <div class="num">12</div>
+        <div class="label">Skills shipping in v1</div>
+      </div>
+      <div class="stamp reveal r-d1">
+        <div class="num"><span class="em">6</span></div>
+        <div class="label">Paying client projects behind them</div>
+      </div>
+      <div class="stamp reveal r-d2">
+        <div class="num">100<span class="em">+</span></div>
+        <div class="label">Production deploys, zero rollbacks</div>
+      </div>
+      <div class="stamp reveal r-d3">
+        <div class="num">$<span class="em">79</span></div>
+        <div class="label">One-time. Lifetime keep.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="container">
+    <div class="sect-head">
+      <div class="sheet-num reveal">SHEET 01 / DIAGNOSIS</div>
+      <h2 class="reveal">4,200 free skills.<br><span class="em">None for you.</span></h2>
+      <p class="lede reveal">
+        The big skill marketplaces are built for "any developer" working at "any company." Solo freelancers running 5+ clients via Telegram get treated like edge cases. Six known failure modes. Six wasted weekends per month.
+      </p>
+    </div>
+
+    <div class="problem-schematic reveal">
+      <div class="problem-cell">
+        <div class="num-tag">FIG. 01-A</div>
+        <div class="callout">FAILURE MODE / 01</div>
+        <h3>Telegram chaos</h3>
+        <p>Five active chats, missed messages, mixed-up tones. Modern CRMs are web-first and ignore TG entirely. Plutio, HoneyBook, Notion — none of them solve what your clients actually use.</p>
+      </div>
+      <div class="problem-cell">
+        <div class="num-tag">FIG. 01-B</div>
+        <div class="callout">FAILURE MODE / 02</div>
+        <h3>"Fix is broken"</h3>
+        <p>You ship, then 30 minutes later: "doesn't work on mobile." Trust erodes. Senior freelancers charge 3× more partly because they don't make this mistake — they verify before delivery.</p>
+      </div>
+      <div class="problem-cell">
+        <div class="num-tag">FIG. 01-C</div>
+        <div class="callout">FAILURE MODE / 03</div>
+        <h3>Memory loss</h3>
+        <p>Six months later, related task. You spend two hours re-discovering decisions. Should be 30 seconds searching Obsidian. Memory beats re-debugging — but only if you log structured.</p>
+      </div>
+      <div class="problem-cell">
+        <div class="num-tag">FIG. 01-D</div>
+        <div class="callout">FAILURE MODE / 04</div>
+        <h3>Vague briefs</h3>
+        <p>Client says "build a website, budget flexible." You quote $400, deliver, they want three more features same price. Could've been avoided with a 10-minute structured brief and 5 open questions.</p>
+      </div>
+      <div class="problem-cell">
+        <div class="num-tag">FIG. 01-E</div>
+        <div class="callout">FAILURE MODE / 05</div>
+        <h3>Free skills don't fit</h3>
+        <p>Mattpocock has 29.5k stars. Davila7 has 25.7k. They're great. They're also generic — built for "any developer" — and hunting through 4,200 of them costs more time than they save.</p>
+      </div>
+      <div class="problem-cell">
+        <div class="num-tag">FIG. 01-F</div>
+        <div class="callout">FAILURE MODE / 06</div>
+        <h3>No leverage</h3>
+        <p>Stuck at $2-4K/month. Can't earn more without working more. Need leverage, not more clients. Tools = leverage. The right tools = the difference between $30/h and $100/h.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stamps">
+  <div class="container">
+    <div class="sect-head">
+      <div class="sheet-num reveal">SHEET 02 / THE WORK</div>
+      <h2 class="reveal">12 skills.<br><span class="em">Each forged for a paying gig.</span></h2>
+      <p class="lede reveal">
+        Every skill in IndieForge exists because the founder needed it for an active client project. Production-tested across DevinIT WordPress fixes, LoRa-mesh ESP32 firmware, Ace Bedford Real Estate platform, 7stamp AI sales system, Інфотрейд call center analytics, and EscapeHour Windows backup service.
+      </p>
+    </div>
+
+    <div class="skills-meta reveal">
+      <div class="skills-tags">
+        <span class="tag-chip free"><span class="dot"></span>FREE PACK · 5 SKILLS · MIT</span>
+        <span class="tag-chip paid"><span class="dot"></span>PRO PACK · 12 SKILLS · $79</span>
+      </div>
+      <div style="font-family: var(--mono); font-size: 12px; color: var(--bronze); letter-spacing: 0.05em;">
+        Lifetime updates · Discord · Email support
+      </div>
+    </div>
+
+    <div class="stamps-grid">
+      <div class="iron-stamp reveal">
+        <div class="serial">№ 01 / 12</div>
+        <span class="pill pill-free">FREE</span>
+        <h3>pre-delivery-checklist</h3>
+        <p>Block "task done" message until verified — build, tests, live URL, browser checks, regressions. Zero rollbacks since adoption.</p>
+        <div class="stamped">VERIFIED</div>
+      </div>
+      <div class="iron-stamp reveal r-d1">
+        <div class="serial">№ 02 / 12</div>
+        <span class="pill pill-free">FREE</span>
+        <h3>tg-daily-digest</h3>
+        <p>Morning brief across 5+ client TG chats via Telethon. 30 seconds replaces 30 minutes of scrolling. ~3 hours/week recovered.</p>
+        <div class="stamped">SHIPPED</div>
+      </div>
+      <div class="iron-stamp reveal r-d2">
+        <div class="serial">№ 03 / 12</div>
+        <span class="pill pill-free">FREE</span>
+        <h3>client-brief-parser</h3>
+        <p>Messy Upwork/FH brief → structured spec.md with verbatim quote, scope boundaries, 5-7 open questions, draft proposal.</p>
+        <div class="stamped">TESTED</div>
+      </div>
+      <div class="iron-stamp reveal r-d3">
+        <div class="serial">№ 04 / 12</div>
+        <span class="pill pill-free">FREE</span>
+        <h3>wp-deploy-runbook</h3>
+        <p>Atomic mu-plugin deploy: validate → diff → upload → cache purge → verify live with cache-buster. 100+ deploys, zero rollbacks.</p>
+        <div class="stamped">PROVEN</div>
+      </div>
+      <div class="iron-stamp reveal">
+        <div class="serial">№ 05 / 12</div>
+        <span class="pill pill-free">FREE</span>
+        <h3>obsidian-session-logger</h3>
+        <p>Auto-write structured Sessions/YYYY-MM-DD-topic.md. Decisions, blockers, links. Memory beats re-debugging.</p>
+        <div class="stamped">VERIFIED</div>
+      </div>
+      <div class="iron-stamp reveal r-d1">
+        <div class="serial">№ 06 / 12</div>
+        <span class="pill pill-paid">PRO · $79</span>
+        <h3>multi-client-tg-dashboard</h3>
+        <p>Live dashboard pulls all client chats into prioritized timeline. AI drafts replies in your per-client voice.</p>
+        <div class="stamped">SHIPPED</div>
+      </div>
+      <div class="iron-stamp reveal r-d2">
+        <div class="serial">№ 07 / 12</div>
+        <span class="pill pill-paid">PRO · $79</span>
+        <h3>brand-voice-per-client</h3>
+        <p>Different tone, jargon, language per client memory. Auto-extract from chat history. Voice drift detection.</p>
+        <div class="stamped">TESTED</div>
+      </div>
+      <div class="iron-stamp reveal r-d3">
+        <div class="serial">№ 08 / 12</div>
+        <span class="pill pill-paid">PRO · $79</span>
+        <h3>invoice-generator</h3>
+        <p>Stripe + Wise + USDT + IBAN + Mono. Multi-entity (UA/PL/EE). Auto-reminders. Quarterly tax export.</p>
+        <div class="stamped">PROVEN</div>
+      </div>
+      <div class="iron-stamp reveal">
+        <div class="serial">№ 09 / 12</div>
+        <span class="pill pill-paid">PRO · $79</span>
+        <h3>legion-class-deploy</h3>
+        <p>Production WordPress with Playwright multi-viewport screenshots, auto-rollback, audit log to Obsidian.</p>
+        <div class="stamped">PROVEN</div>
+      </div>
+      <div class="iron-stamp reveal r-d1">
+        <div class="serial">№ 10 / 12</div>
+        <span class="pill pill-paid">PRO · $79</span>
+        <h3>lora-firmware-helper</h3>
+        <p>ESP32 + RadioLib starter from real LoRa-mesh client. Adaptive TX, EWMA link quality, OTA dual-slot, FEC.</p>
+        <div class="stamped">SHIPPED</div>
+      </div>
+      <div class="iron-stamp reveal r-d2">
+        <div class="serial">№ 11 / 12</div>
+        <span class="pill pill-paid">PRO · $79</span>
+        <h3>ai-trader-agent-pack</h3>
+        <p>Multi-agent crypto framework — Bull, Bear, Risk, Trader. Dogfooded on personal Bybit account.</p>
+        <div class="stamped">VERIFIED</div>
+      </div>
+      <div class="iron-stamp reveal r-d3">
+        <div class="serial">№ 12 / 12</div>
+        <span class="pill pill-paid">PRO · $79</span>
+        <h3>freelance-tax-tracker-eu</h3>
+        <p>Wise + PrivatBank + Mono + Stripe → quarterly export. UA FOP, PL JDG, EE OÜ supported.</p>
+        <div class="stamped">TESTED</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="workbench-quote">
+  <div class="container">
+    <span class="quote-mark reveal">"</span>
+    <p class="reveal r-d1">
+      Stop hunting through 4,200 free skills hoping one fits your workflow. Pay $79 once. Get the kit a freelancer <strong>dogfoods every day</strong>.
+    </p>
+    <div class="author reveal r-d2">Olga Martynyuk · founder · Kyiv, Ukraine</div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="container">
+    <div class="sect-head" style="text-align: center;">
+      <div class="sheet-num reveal">SHEET 03 / TERMS</div>
+      <h2 class="reveal" style="margin-left: auto; margin-right: auto;">One price.<br><span class="em">Lifetime keep.</span></h2>
+      <p class="lede reveal" style="margin-left: auto; margin-right: auto;">
+        No subscriptions. No "per seat." No upsell to Enterprise. Pay once, own it forever, get every future skill update.
+      </p>
+    </div>
+
+    <div class="price-board">
+      <div class="price-tag reveal">
+        <h3>Free Pack</h3>
+        <div class="desc">Try the workshop. No card needed.</div>
+        <div class="price">$0</div>
+        <div class="meta">forever · MIT licensed</div>
+        <ul>
+          <li>5 essential skills</li>
+          <li>Public GitHub repo</li>
+          <li>Newsletter (weekly tactics)</li>
+          <li>Community Discord</li>
+        </ul>
+        <a href="https://github.com/kentalibab-crypto/indieforge" class="btn-ghost">
+          Open free pack
+          <span>→</span>
+        </a>
+      </div>
+      <div class="price-tag featured reveal r-d1">
+        <span class="stamp-corner">Most Popular</span>
+        <h3>Pro Pack</h3>
+        <div class="desc">Everything to ship faster, charge more.</div>
+        <div class="price">$<span class="em">79</span></div>
+        <div class="meta">one-time · lifetime updates</div>
+        <ul>
+          <li>All 5 free skills + 7 production-tested premium</li>
+          <li>Lifetime updates as new skills ship</li>
+          <li>Private Discord (founder + buyers)</li>
+          <li>Email support, 48h response</li>
+          <li>30-day money-back, no questions</li>
+          <li>Studio early access + locked launch price</li>
+        </ul>
+        <a href="https://gumroad.com/l/indieforge-pro" id="buy" class="btn-strike">
+          Take the pack
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="price-footnote reveal r-d2">
+      <strong>Studio</strong> · TG-first multi-client SaaS dashboard, $19/month, launching Q3 2026. Pack buyers get locked-in launch price.
+    </p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="sect-head">
+      <div class="sheet-num reveal">SHEET 04 / NOTES</div>
+      <h2 class="reveal">Answers to<br><span class="em">the obvious questions.</span></h2>
+    </div>
+    <div class="chalkboard reveal">
+      <div class="faq-row">
+        <div class="faq-q">Why pay when 4,200 free skills exist? <span class="toggle">+</span></div>
+        <div class="faq-a"><p>The 4,200 free skills are great if you have time to hunt, test, and configure. They're built for generic devs at generic jobs — not for solo freelancers running 5+ TG clients. The paid pack is vertical-specialized, production-tested in real client work, with founder support and lifetime updates. At any freelance rate above $4/h, the math works out.</p></div>
+      </div>
+      <div class="faq-row">
+        <div class="faq-q">Will it work with my Claude Code? <span class="toggle">+</span></div>
+        <div class="faq-a"><p>Yes. Skills are standard Claude Code skill format — markdown SKILL.md plus optional Python scripts. Install via npx skills@latest add or copy to .claude/skills/. Tested with Claude Opus 4.7 on macOS, Windows, and Linux.</p></div>
+      </div>
+      <div class="faq-row">
+        <div class="faq-q">I don't use Claude Code yet. Still useful? <span class="toggle">+</span></div>
+        <div class="faq-a"><p>Most skills work as standalone Python scripts — digest, deploy runbook, tester, parser, logger. The instructions are written for Claude but the underlying logic runs anywhere. You'll get most value with Claude Code, less without.</p></div>
+      </div>
+      <div class="faq-row">
+        <div class="faq-q">What if a skill doesn't fit my workflow? <span class="toggle">+</span></div>
+        <div class="faq-a"><p>30-day money-back, no questions. Email and we refund. We'd rather you keep your money than have an unhappy customer telling friends to skip IndieForge.</p></div>
+      </div>
+      <div class="faq-row">
+        <div class="faq-q">Will more skills ship later? <span class="toggle">+</span></div>
+        <div class="faq-a"><p>Yes — every paying customer gets lifetime updates. New skills ship every 2-4 weeks based on what comes up in real client work and Discord requests. Roadmap is public.</p></div>
+      </div>
+      <div class="faq-row">
+        <div class="faq-q">Can I share with my team? <span class="toggle">+</span></div>
+        <div class="faq-a"><p>License is single-user. For teams of 3+, the upcoming Studio Team plan ($49/month, 3 seats) is the better fit — sign up for the waitlist on the Studio page.</p></div>
+      </div>
+      <div class="faq-row">
+        <div class="faq-q">Do you sell hourly freelance? <span class="toggle">+</span></div>
+        <div class="faq-a"><p>The founder is currently booked through year-end. The skills are the productized version of that consulting — same playbook, asynchronous, no calendar bottleneck.</p></div>
+      </div>
+      <div class="faq-row">
+        <div class="faq-q">What's "Studio"? <span class="toggle">+</span></div>
+        <div class="faq-a"><p>Next product, launching Q3 2026: TG-first multi-client operations dashboard, $19/month SaaS. Same vertical, deeper integration. Pack buyers get early access plus locked-in launch pricing.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-forge">
+  <div class="container">
+    <div class="sheet-label reveal" style="justify-content: center;">SHEET 05 / TAKE THE PACK</div>
+    <h2 class="reveal r-d1">Stop hunting.<br><span class="em">Start shipping.</span></h2>
+    <p class="lede reveal r-d2">
+      The free pack alone replaces hours of research. The Pro pack replaces tools you'd otherwise build yourself over 3-6 months.
+    </p>
+    <div class="ctas reveal r-d3">
+      <a href="https://gumroad.com/l/indieforge-pro" class="btn-strike">
+        Take Pro pack — $79
+        <span class="arrow">→</span>
+      </a>
+      <a href="https://github.com/kentalibab-crypto/indieforge" class="btn-ghost">
+        Try free first
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="brand-area">
+      <a href="#" class="brand">
+        <span class="anvil-mark"></span>
+        <span class="brand-text">Indie<span class="accent">Forge</span></span>
+      </a>
+      <p>Premium Claude Code skills for solo freelancers running 5+ clients via Telegram. Built solo, for solo. No VC, no enterprise pivot. Forged in Kyiv.</p>
+    </div>
+    <div class="col">
+      <h4>The Workshop</h4>
+      <a href="#stamps">Skills</a>
+      <a href="#price">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#">Studio (Q3)</a>
+    </div>
+    <div class="col">
+      <h4>Resources</h4>
+      <a href="https://github.com/kentalibab-crypto/indieforge">GitHub</a>
+      <a href="#">Blog</a>
+      <a href="#">Newsletter</a>
+      <a href="#">Discord</a>
+    </div>
+    <div class="col">
+      <h4>Legal</h4>
+      <a href="#">License</a>
+      <a href="#">Privacy</a>
+      <a href="#">Refunds</a>
+      <a href="mailto:hi@indieforge.dev">Contact</a>
+    </div>
+  </div>
+  <div class="container legal">
+    © 2026 Olga Martynyuk · Forged in <a href="#">Kyiv</a> · Not affiliated with Anthropic. "Claude" is a trademark of Anthropic, PBC.
+  </div>
+</footer>
+
+<script>
+(function () {
+  const dot = document.querySelector('.cursor-dot');
+  const ring = document.querySelector('.cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', (e) => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+  });
+  function loop() {
+    rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(loop);
+  }
+  loop();
+  document.querySelectorAll('a, button, .iron-stamp, .price-tag, .faq-row').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hot'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hot'));
+  });
+})();
+
+(function () {
+  const fill = document.querySelector('.scroll-bar .fill');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    fill.style.width = pct + '%';
+  });
+})();
+
+(function () {
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  els.forEach(el => io.observe(el));
+})();
+
+document.querySelectorAll('.faq-row').forEach(r => {
+  r.addEventListener('click', () => r.classList.toggle('open'));
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    if (id === '#' || id.length < 2) return;
+    const t = document.querySelector(id);
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+(function () {
+  const canvas = document.getElementById('sparks');
+  const ctx = canvas.getContext('2d');
+  let W = canvas.width = window.innerWidth;
+  let H = canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  });
+
+  const sparks = [];
+  const palette = ['#fff5d0', '#ffd166', '#ffaa3a', '#ff6b35'];
+
+  function emit(x, y, n = 1, base = 0) {
+    for (let i = 0; i < n; i++) {
+      const angle = base + (Math.random() - 0.5) * Math.PI;
+      const speed = 1 + Math.random() * 4;
+      sparks.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1,
+        life: 1,
+        decay: 0.012 + Math.random() * 0.012,
+        size: 1.2 + Math.random() * 1.8,
+        color: palette[Math.floor(Math.random() * palette.length)]
+      });
+    }
+    if (sparks.length > 200) sparks.splice(0, sparks.length - 200);
+  }
+
+  let mouseMoveCount = 0;
+  document.addEventListener('mousemove', (e) => {
+    mouseMoveCount++;
+    if (mouseMoveCount % 6 !== 0) return;
+    if (Math.random() < 0.5) emit(e.clientX, e.clientY, 1, -Math.PI / 2);
+  });
+
+  document.addEventListener('click', (e) => {
+    emit(e.clientX, e.clientY, 12, -Math.PI / 2);
+  });
+
+  let t = 0;
+  function tick() {
+    t++;
+    ctx.clearRect(0, 0, W, H);
+    if (t % 90 === 0) {
+      const heroAnvilX = W / 2 + (Math.random() - 0.5) * 300;
+      const heroAnvilY = Math.min(H * 0.45, 500);
+      if (window.scrollY < H) emit(heroAnvilX, heroAnvilY, 4, -Math.PI / 2);
+    }
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i];
+      s.x += s.vx;
+      s.y += s.vy;
+      s.vy += 0.06;
+      s.vx *= 0.98;
+      s.life -= s.decay;
+      if (s.life <= 0) { sparks.splice(i, 1); continue; }
+      ctx.globalAlpha = s.life;
+      ctx.fillStyle = s.color;
+      ctx.shadowColor = s.color;
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+
+</body>
+</html>
